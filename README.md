@@ -1,23 +1,28 @@
-# Obsidian Attendance
+# Attendance Tracker（Obsidian プラグイン）
 
-Obsidian のデイリーノートと [Dataview](https://github.com/blacksmithgu/obsidian-dataview)（DataviewJS）を活用して、日々の工数・勤怠ログの記録、JSONエクスポート、および月次集計ダッシュボードを実現するスクリプト＆テンプレート集です。
-
-Vault 直下にそのまま `git clone` して利用できる設計になっており、既存の `Scripts/` や `Templates/` フォルダと競合しません。
+Obsidian のデイリーノートに記録した勤怠・工数ログを管理する個人用プラグイン（ID: `attendance-tracker`）です。
+**Dataview / Templater 不要**で、打刻入力・日次集計・JSONコピー・月次ダッシュボード（専用タブ＆コードブロック）をすべて完結できます。
 
 ---
 
 ## 主な機能
 
-- **日次勤怠テーブル＆JSONコピー (`attendance.js`)**
-  - デイリーノートに箇条書きで記録した時刻ログから、自動で「開始・終了時刻」「稼働時間」「JOBコード」「カテゴリ」「補足コメント」の明細表を生成します。
-  - その日の **JOB × カテゴリ別 稼働内訳**（合計時間・タスク数・JOB内比率・日内比率）を自動集計して表示します。
-  - 「📋 勤怠JSONをコピー」ボタンで、外部の勤怠・工数管理システム等へ連携しやすい JSON データをクリップボードにコピーできます。
-- **月次勤怠ダッシュボード (`attendance-dashboard.js`)**
-  - 指定月（デフォルトは当月）のデイリーノートを横断集計し、稼働日数・合計時間・1日平均を表示します。
-  - **JOB別集計**（時間・割合・比率グラフ）、**JOB × カテゴリ別内訳**、**日別ログ一覧**（日ごとのJOB × カテゴリ別内訳付き）を自動描画します。
-  - 始業 `[開始]` 抜けや記法エラーがあるノートを「⚠️ 要確認ノート」として警告表示します。
-- **JOBマスタ連携 (`job-template.md`)**
-  - 案件ノート等の Frontmatter に `job_code` と `job_label` を設定しておくだけで、ダッシュボードの集計表にわかりやすい案件名を表示できます（`templates/` 配下のテンプレートファイル自身は自動的に集計対象から除外されます）。
+- **打刻入力（コマンド＆リボンアイコン）**
+  - コマンドパレット「**勤怠ログを記録**」または左リボンの時計アイコンからモーダルを起動。
+  - JOB選択 → 終了時刻選択（現在時刻 / 区切り時刻 / 手入力）→ カテゴリ選択 → コメント入力 → 当日のデイリーノートへ追記。
+  - 1桁時刻（例: `9:00`）の認識に対応し、デイリーノート未存在時の自動作成も設定可能。
+- **月次ダッシュボード（専用タブ `ItemView`）**
+  - コマンドパレット「**勤怠ダッシュボードを開く**」または左リボンのグラフアイコンから専用タブを開けます。
+  - **前月 / 今月 / 翌月 / 更新**ボタン付き。
+  - 稼働サマリー（日数・合計・1日平均・要確認ノートリンク）、JOB別集計（CSSプログレスバー）、JOB×カテゴリ別内訳、日別ログ一覧（各日内訳・ノートリンク）を表示。
+  - Markdown ファイル更新時に自動で再集計（デバウンス更新）。
+- **日次集計＆JSONコピー（```` ```attendance ```` コードブロック）**
+  - デイリーノート内にコードブロックを書くだけで、明細テーブル・JOB別合計・JOB×カテゴリ別内訳・**📋 勤怠JSONをコピー**ボタンを描画。
+  - コマンド「**今日の勤怠JSONをコピー**」からも即座にコピー可能。
+- **月次ダッシュボード埋め込み（```` ```attendance-dashboard ```` コードブロック）**
+  - 任意のノートに埋め込み可能。ブロック内の `month` / `folder` やノートの `target_month` Frontmatter をサポート。
+- **設定画面（GUI）**
+  - デイリーノートフォルダ、日付フォーマット、見出し、テンプレート除外パス、時刻区切り間隔、自動作成ON/OFFをすべて設定タブから変更可能。
 
 ---
 
@@ -25,60 +30,70 @@ Vault 直下にそのまま `git clone` して利用できる設計になって�
 
 ```text
 obsidian-attendance/
-├── README.md
-├── scripts/
-│   ├── attendance.js            # デイリーノート用：日次集計＆JSONコピー
-│   └── attendance-dashboard.js  # ダッシュボード用：月次集計＆グラフ表示
-└── templates/
-    ├── daily-template.md        # デイリーノート用テンプレート
-    ├── dashboard-template.md    # 月次ダッシュボード用テンプレート
-    └── job-template.md          # JOBマスタ（案件ノート）用テンプレート
+├── manifest.json
+├── versions.json
+├── package.json
+├── tsconfig.json
+├── esbuild.config.mjs
+├── styles.css
+├── src/
+│   ├── main.ts                       # エントリポイント（コマンド・リボン・プロセッサ・イベント）
+│   ├── settings.ts                   # 設定型定義・デフォルト値・PluginSettingTab
+│   ├── core/                         # 純粋ロジック層（Obsidian API 非依存）
+│   │   ├── types.ts
+│   │   ├── parser.ts                 # ログ抽出・時刻ソート・区間計算・挿入
+│   │   └── aggregator.ts             # 月次集計・JSON変換
+│   ├── services/                     # Vault / MetadataCache 連携層
+│   │   ├── jobMasterService.ts
+│   │   └── dailyNoteService.ts
+│   ├── ui/                           # 打刻入力モーダル群
+│   │   ├── suggestModals.ts
+│   │   ├── inputModal.ts
+│   │   └── logAttendanceFlow.ts
+│   ├── renderers/                    # DOM描画層
+│   │   ├── dailyRenderer.ts
+│   │   └── dashboardRenderer.ts
+│   └── views/
+│       └── dashboardView.ts          # 専用タブ（ItemView）
+└── tests/
+    ├── parser.test.ts
+    └── aggregator.test.ts
 ```
 
 ---
 
-## 導入手順
-
-### 1. 前提プラグインの準備
-
-1. Obsidian のコミュニティプラグインから **Dataview** をインストール・有効化します。
-2. Dataview の設定画面で以下を有効（ON）にします：
-   - **Enable JavaScript Queries**
-   - **Enable Inline JavaScript Queries**
-
-### 2. Vault 直下へ Clone
-
-ご自身の Obsidian Vault のルートディレクトリ直下に本リポジトリを `git clone` します。
+## ビルド・テスト手順
 
 ```bash
-cd /path/to/<あなたのVault>
-git clone <リポジトリURL> obsidian-attendance
+npm install
+npm test        # Vitest 単体テスト
+npm run build   # 型チェック & 本番ビルド（main.js を生成）
 ```
 
-配置後の Vault 構成イメージは以下のようになります。既存のフォルダにファイルを混ぜる必要はなく、更新時も `obsidian-attendance` 内で `git pull` するだけで最新化できます。
+開発中はウォッチモードも使えます:
 
-```text
-<あなたのVault>/
-├── obsidian-attendance/         # Cloneしたリポジトリ
-│   ├── scripts/
-│   │   ├── attendance.js
-│   │   └── attendance-dashboard.js
-│   └── templates/
-│       ├── daily-template.md
-│       ├── dashboard-template.md
-│       └── job-template.md
-└── DailyNotes/                  # デイリーノート格納フォルダ（YYYY-MM-DD.md）
+```bash
+npm run dev
 ```
 
-> **Note:** もし既存のテンプレートフォルダ（例: `Templates/`）でテンプレートを一元管理している場合は、`obsidian-attendance/templates/` 内の `.md` ファイルだけをご自身の `Templates/` フォルダにコピーして使ってもそのまま動作します。
+---
+
+## 個人用 Vault へのインストール
+
+1. 上記 `npm run build` を実行し、`main.js` を生成します。
+2. 対象 Vault の `.obsidian/plugins/attendance-tracker/` フォルダを作成し、以下の3ファイルをコピーします。
+   - `manifest.json`
+   - `main.js`
+   - `styles.css`
+3. Obsidian を再起動（またはコミュニティプラグインをリロード）し、設定 → コミュニティプラグイン から **Attendance Tracker** を有効化します。
+4. プラグイン設定画面で「デイリーノートフォルダ」（デフォルト: `diary`）等を自分の Vault に合わせて調整します。
 
 ---
 
 ## 使い方
 
 ### 1. JOBマスタ（案件ノート）の作成
-
-`obsidian-attendance/templates/job-template.md` を参考に、Vault 内の任意の場所（`templates/` 以外）に案件ノートを作成します。Frontmatter に `job_code` が含まれるノートは自動的に JOB マスタとして認識されます。
+Vault 内（設定の「テンプレート除外パス」以外）に、以下の Frontmatter を持つノートを作成します。
 
 ```yaml
 ---
@@ -95,11 +110,9 @@ categories:
 ---
 ```
 
-### 2. デイリーノートでの勤怠記録
+### 2. デイリーノートのログ記法と日次集計
 
-デイリーノート（例: `DailyNotes/2026-11-08.md`）に `## 勤怠ログ` 見出しを作成し、以下のように時刻と内容を箇条書きで記録します（`obsidian-attendance/templates/daily-template.md` 参照）。
-
-````markdown
+```markdown
 ## 勤怠ログ
 
 - 09:00 [開始]
@@ -111,26 +124,16 @@ categories:
 
 ### 勤怠集計
 
-```dataviewjs
-await dv.view("obsidian-attendance/scripts/attendance");
+```attendance
+```
 ```
 
-````
+- **1つ前の行の時刻が開始時刻、その行の時刻が終了時刻**として計算されます（時刻が `9:00` のような1桁表記や逆順追記にも対応）。
+- `[開始]`: 始業（または再開）の起点。先頭行が `[開始]` でない場合は警告を表示します。
+- `[休憩]`: 直前の時刻からその行までを休憩として稼働時間から除外します。
+- `[終了]`: 退勤の明示。記法エラーの対象外になります。
 
-#### ログの記法ルール
-
-- **基本フォーマット:** `- HH:MM [JOBコード] [カテゴリ] 補足コメント`（時刻は `9:00` のような1桁時間にも対応）
-- **1つ前の行の時刻が開始時刻、その行の時刻が終了時刻**として計算されます。
-  - 上記の例では `09:00 [開始]` → `10:30 [PRJ-001] [設計] API仕様書の作成` により、`09:00〜10:30 (1時間30分)` が `PRJ-001` の `設計` として集計されます。
-  - 時刻順が前後して追記された場合でも、スクリプト側で自動的に時刻順へソートして計算します。
-- **特殊キーワード:**
-  - `[開始]`: 始業時刻（または再開時刻）の起点として扱われます。月次ダッシュボードでは先頭行が `[開始]` でない場合に警告を表示します。
-  - `[休憩]`: 直前の時刻からその行の時刻までを休憩時間として扱い、稼働時間の集計から除外します（例: `12:00` にタスク終了後、`13:00 [休憩]` と書くことで 12:00〜13:00 を除外し、次のタスクの開始時刻を `13:00` に設定）。
-  - `[終了]`: タスク外の時間や退勤の明示に使用でき、記法エラーの対象外になります。
-
-#### 出力されるJSONフォーマット
-
-デイリーノートの「📋 勤怠JSONをコピー」ボタンを押すと、以下の形式の JSON がクリップボードにコピーされます。
+#### 出力 JSON フォーマット
 
 ```json
 [
@@ -144,28 +147,18 @@ await dv.view("obsidian-attendance/scripts/attendance");
 ]
 ```
 
-### 3. 月次ダッシュボードの確認
+### 3. 月次ダッシュボードをノートに埋め込む場合
 
-`obsidian-attendance/templates/dashboard-template.md` を使ってダッシュボード用のノートを作成します。
+専用タブに加えて、任意のノートへコードブロックで埋め込むこともできます。
 
-````markdown
+```markdown
 ---
-target_month: 2026-11
+target_month: 2026-12
 ---
-# 勤怠ダッシュボード
-
-```dataviewjs
-await dv.view("obsidian-attendance/scripts/attendance-dashboard", {
-  folder: "DailyNotes"
-});
+```attendance-dashboard
+folder: diary
+month: 2026-12
 ```
-````
+```
 
-#### オプション指定
-
-- **対象月 (`month` / `target_month`):**
-  1. `dv.view("obsidian-attendance/scripts/attendance-dashboard", { folder: "DailyNotes", month: "2026-11" })` の引数 `month`
-  2. ダッシュボードノートの Frontmatter `target_month`（例: `target_month: 2026-11`）
-  3. 未指定（空欄）の場合は自動的に**当月 (`YYYY-MM`)** が対象になります。
-- **デイリーノートフォルダ (`folder`):**
-  - デフォルトは `"DailyNotes"` です。別フォルダにデイリーノートを保存している場合は `folder` 引数を変更してください。
+対象月の優先順: ブロック内の `month` > Frontmatter の `target_month` > 当月。

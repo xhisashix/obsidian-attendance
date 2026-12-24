@@ -1,0 +1,159 @@
+/* Attendance Tracker Plugin Styles */
+
+.attendance-dashboard-view {
+  padding: 16px 24px;
+  overflow-y: auto;
+}
+
+.attendance-dashboard-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.attendance-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attendance-month-label {
+  font-size: 1.25em;
+  font-weight: 700;
+  min-width: 96px;
+  text-align: center;
+}
+
+.attendance-summary-box {
+  background-color: var(--background-secondary);
+  border-left: 4px solid var(--interactive-accent);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.attendance-summary-title {
+  margin: 0 0 8px 0;
+}
+
+.attendance-summary-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.95em;
+}
+
+.attendance-summary-warning {
+  margin-top: 8px;
+  font-size: 0.9em;
+  color: var(--text-warning, #e0a800);
+}
+
+.attendance-daily-summary {
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background-color: var(--background-secondary);
+  border-radius: 6px;
+  font-size: 0.95em;
+}
+
+.attendance-sep {
+  color: var(--text-muted);
+}
+
+.attendance-warning {
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background-color: var(--background-secondary);
+  border-left: 3px solid var(--text-warning, #e0a800);
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.attendance-empty {
+  color: var(--text-muted);
+  padding: 12px 0;
+}
+
+.attendance-section-heading {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.attendance-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 0.92em;
+}
+
+.attendance-table th,
+.attendance-table td {
+  padding: 6px 10px;
+  border: 1px solid var(--background-modifier-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.attendance-table th {
+  background-color: var(--background-secondary);
+  font-weight: 600;
+}
+
+.attendance-bar-cell {
+  min-width: 140px;
+  vertical-align: middle !important;
+}
+
+.attendance-bar-track {
+  width: 100%;
+  height: 12px;
+  background-color: var(--background-modifier-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.attendance-bar-fill {
+  height: 100%;
+  background-color: var(--interactive-accent);
+  border-radius: 6px;
+  transition: width 0.2s ease;
+}
+
+.attendance-breakdown-cell {
+  line-height: 1.5;
+}
+
+.attendance-actions {
+  margin-top: 12px;
+}
+
+.attendance-copy-btn {
+  cursor: pointer;
+}
+
+/* Input Modal */
+.attendance-input-modal h3 {
+  margin-top: 0;
+}
+
+.attendance-input-field {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.attendance-input-error {
+  color: var(--text-error);
+  font-size: 0.85em;
+  min-height: 1.2em;
+  margin-bottom: 8px;
+}
+
+.attendance-input-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
