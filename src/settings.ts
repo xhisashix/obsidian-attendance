@@ -8,6 +8,7 @@ export const DEFAULT_SETTINGS: AttendanceSettings = {
   targetHeading: "## 勤怠ログ",
   excludeTemplatesPath: "templates",
   timeStepMinutes: 30,
+  dailyTargetHours: 8,
   createDailyNoteIfMissing: true,
 };
 
@@ -88,6 +89,23 @@ export class AttendanceSettingTab extends PluginSettingTab {
           .setValue(String(this.plugin.settings.timeStepMinutes))
           .onChange(async (value) => {
             this.plugin.settings.timeStepMinutes = Number(value) || 30;
+            await this.plugin.saveSettings();
+          }),
+      );
+
+    new Setting(containerEl)
+      .setName("1日の目標稼働時間（時間）")
+      .setDesc("日次集計カードに表示する1日の目標稼働時間（例: 8 / 7.5 / 7.75）。0.5〜24 の範囲で指定します。")
+      .addText((text) =>
+        text
+          .setPlaceholder("8")
+          .setValue(String(this.plugin.settings.dailyTargetHours ?? 8))
+          .onChange(async (value) => {
+            const parsed = Number(value.trim());
+            this.plugin.settings.dailyTargetHours =
+              Number.isFinite(parsed) && parsed >= 0.5 && parsed <= 24
+                ? parsed
+                : 8;
             await this.plugin.saveSettings();
           }),
       );

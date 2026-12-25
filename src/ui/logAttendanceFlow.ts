@@ -1,4 +1,4 @@
-import { App, Notice, moment as obsidianMoment } from "obsidian";
+import { App, Notice, TFile, moment as obsidianMoment } from "obsidian";
 const callMoment = obsidianMoment as unknown as () => import("moment").Moment;
 import { TIME_INPUT_REGEX, getLastLogTime } from "../core/parser";
 import type { AttendanceSettings } from "../core/types";
@@ -24,9 +24,11 @@ interface TimeChoice {
 export async function runLogAttendanceFlow(
   app: App,
   settings: AttendanceSettings,
+  explicitFile?: TFile,
 ): Promise<void> {
-  // 1. 当日のデイリーノート取得（設定に応じて自動作成）
-  const targetFile = await getOrCreateTodayDailyNote(app, settings);
+  // 1. 対象デイリーノート取得（未指定時は当日ノートを自動作成設定に応じて取得）
+  const targetFile =
+    explicitFile ?? (await getOrCreateTodayDailyNote(app, settings));
   if (!targetFile) return;
 
   const content = await app.vault.read(targetFile);

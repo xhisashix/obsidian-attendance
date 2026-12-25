@@ -1,5 +1,6 @@
 import {
   MarkdownPostProcessorContext,
+  MarkdownRenderChild,
   Notice,
   Plugin,
   TFile,
@@ -8,6 +9,7 @@ import {
 } from "obsidian";
 const callMoment = obsidianMoment as unknown as () => import("moment").Moment;
 import { aggregateMonthly, buildAttendanceJson } from "./core/aggregator";
+import { formatDateWithWeekday } from "./core/dailyTimeline";
 import { normalizeMonth, parseDailyLogs } from "./core/parser";
 import type { AttendanceSettings } from "./core/types";
 import { renderDailyAttendance } from "./renderers/dailyRenderer";
@@ -194,12 +196,69 @@ export default class AttendanceTrackerPlugin extends Plugin {
       return;
     }
 
-    const content = await this.app.vault.cachedRead(file);
-    const jobMasterMap = getJobMasterMap(
-      this.app,
-      this.settings.excludeTemplatesPath,
+    const child = new MarkdownRenderChild(el);
+    let catOpen = true;
+    let timer: number | null = null;
+
+    const renderNow = async () => {
+      const target = this.app.vault.getAbstractFileByPath(ctx.sourcePath);
+      if (!(target instanceof TFile)) return;
+      const content = await this.app.vault.cachedRead(target);
+      const jobMasterMap = getJobMasterMap(
+        this.app,
+        this.settings.excludeTemplatesPath,
+      );
+      const targetHours =
+        Number.isFinite(this.settings.dailyTargetHours) &&
+        this.settings.dailyTargetHours > 0
+          ? this.settings.dailyTargetHours
+          : 8;
+
+      renderDailyAttendance(el, content, jobMasterMap, this.settings.targetHeading, {
+        title: formatDateWithWeekday(target.basename),
+        isToday: target.path === getTodayDailyNotePath(this.settings),
+        targetMins: Math.round(targetHours * 60),
+        initialCatOpen: catOpen,
+        onToggleCat: (open) => {
+          catOpen = open;
+        },
+        onLogAttendance: () => {
+          void runLogAttendanceFlow(this.app, this.settings, target);
+        },
+      });
+    };
+
+    const scheduleRender = () => {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timer = null;
+        void renderNow();
+      }, 150);
+    };
+
+    child.registerEvent(
+      this.app.vault.on("modify", (modifiedFile) => {
+        if (modifiedFile.path === ctx.sourcePath) {
+          scheduleRender();
+        }
+      }),
     );
-    renderDailyAttendance(el, content, jobMasterMap, this.settings.targetHeading);
+    child.registerEvent(
+      this.app.metadataCache.on("changed", (changedFile) => {
+        if (changedFile.path === ctx.sourcePath) {
+          scheduleRender();
+        }
+      }),
+    );
+    child.register(() => {
+      if (timer !== null) {
+        window.clearTimeout(timer);
+        timer = null;
+      }
+    });
+
+    ctx.addChild(child);
+    await renderNow();
   }
 
   private async renderDashboardCodeBlock(

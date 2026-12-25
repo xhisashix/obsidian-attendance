@@ -4,6 +4,7 @@ export interface AttendanceSettings {
   targetHeading: string;
   excludeTemplatesPath: string;
   timeStepMinutes: number;
+  dailyTargetHours: number;
   createDailyNoteIfMissing: boolean;
 }
 
