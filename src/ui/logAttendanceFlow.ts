@@ -61,6 +61,7 @@ export async function runLogAttendanceFlow(
   const roundedMinutes = Math.floor(nowMoment.minutes() / step) * step;
   const roundedBase = nowMoment.clone().minutes(roundedMinutes).seconds(0);
   const roundedStr = roundedBase.format("HH:mm");
+  const next1Str = roundedBase.clone().add(step, "minutes").format("HH:mm");
   const prev1Str = roundedBase.clone().subtract(step, "minutes").format("HH:mm");
   const prev2Str = roundedBase
     .clone()
@@ -69,6 +70,7 @@ export async function runLogAttendanceFlow(
 
   const timeOptions: TimeChoice[] = [
     { label: `⏱️ 現在時刻 (${nowStr})`, value: nowStr },
+    { label: `⏩ 直後の区切り (${next1Str})`, value: next1Str },
     { label: `🎯 直近の区切り (${roundedStr})`, value: roundedStr },
     { label: `⏪ 1つ前の区切り (${prev1Str})`, value: prev1Str },
     { label: `⏪ 2つ前の区切り (${prev2Str})`, value: prev2Str },
