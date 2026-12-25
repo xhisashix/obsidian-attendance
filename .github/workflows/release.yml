@@ -34,8 +34,12 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          body: |
+            Obsidian プラグイン `attendance-tracker` のリリースです。
+
+            ### インストール方法
+            1. 添付の `attendance-tracker-*.zip` をダウンロードして解凍します（`Source code` は不要です）。
+            2. 展開された `attendance-tracker/` フォルダを Vault の `.obsidian/plugins/` 配下へ配置します。
+            3. Obsidian でプラグイン一覧を再読み込みし、**Attendance Tracker** を有効化してください。
           files: |
             dist/*.zip
-            manifest.json
-            main.js
-            styles.css

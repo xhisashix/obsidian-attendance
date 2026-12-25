@@ -77,7 +77,7 @@ npm run package # テスト + ビルド + 配布用 Zip（dist/attendance-tracke
 npm run dev
 ```
 
-Git タグ（例: `v1.0.0`）をプッシュすると GitHub Actions（`.github/workflows/release.yml`）により自動でビルド・テストが実行され、Zip ファイルと各種成果物が GitHub Release に添付されます。
+Git タグ（例: `v1.0.0`）をプッシュすると GitHub Actions（`.github/workflows/release.yml`）により自動でビルド・テストが実行され、プラグインに必要なファイル（`manifest.json`, `main.js`, `styles.css`）のみを含む配布用 Zip（`attendance-tracker-<version>.zip`）が GitHub Release に添付されます。
 
 ---
 
