@@ -62,12 +62,13 @@ obsidian-attendance/
 
 ---
 
-## ビルド・テスト手順
+## ビルド・テスト・パッケージング手順
 
 ```bash
 npm install
 npm test        # Vitest 単体テスト
 npm run build   # 型チェック & 本番ビルド（main.js を生成）
+npm run package # テスト + ビルド + 配布用 Zip（dist/attendance-tracker-<version>.zip）を生成
 ```
 
 開発中はウォッチモードも使えます:
@@ -76,17 +77,23 @@ npm run build   # 型チェック & 本番ビルド（main.js を生成）
 npm run dev
 ```
 
+Git タグ（例: `v1.0.0`）をプッシュすると GitHub Actions（`.github/workflows/release.yml`）により自動でビルド・テストが実行され、Zip ファイルと各種成果物が GitHub Release に添付されます。
+
 ---
 
-## 個人用 Vault へのインストール
+## Vault へのインストール（Zip 配布）
 
-1. 上記 `npm run build` を実行し、`main.js` を生成します。
-2. 対象 Vault の `.obsidian/plugins/attendance-tracker/` フォルダを作成し、以下の3ファイルをコピーします。
-   - `manifest.json`
-   - `main.js`
-   - `styles.css`
-3. Obsidian を再起動（またはコミュニティプラグインをリロード）し、設定 → コミュニティプラグイン から **Attendance Tracker** を有効化します。
-4. プラグイン設定画面で「デイリーノートフォルダ」（デフォルト: `diary`）等を自分の Vault に合わせて調整します。
+1. Releases（または `npm run package` で生成された `dist/`）から `attendance-tracker-<version>.zip` をダウンロードします。
+2. Zip を解凍すると `attendance-tracker/` フォルダ（中に `manifest.json`, `main.js`, `styles.css`）が展開されます。
+3. 展開された `attendance-tracker/` フォルダを、対象 Vault の `.obsidian/plugins/` 配下に配置します。
+   ```text
+   <あなたのVault>/.obsidian/plugins/attendance-tracker/
+   ├── manifest.json
+   ├── main.js
+   └── styles.css
+   ```
+4. Obsidian を再起動（またはコミュニティプラグインをリロード）し、設定 → コミュニティプラグイン から **Attendance Tracker** を有効化します。
+5. プラグイン設定画面で「デイリーノートフォルダ」（デフォルト: `diary`）等を自分の Vault に合わせて調整します。
 
 ---
 
