@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildDailyTimeline,
   formatDateWithWeekday,
+  formatMinutesAsClock,
   formatShortJobLabel,
   padTime,
 } from "../src/core/dailyTimeline";
@@ -12,6 +13,15 @@ describe("dailyTimeline helpers", () => {
     expect(padTime("9:05")).toBe("09:05");
     expect(padTime("18:30")).toBe("18:30");
     expect(padTime("invalid")).toBe("invalid");
+  });
+
+  it("formats minutes as HH:mm clock strings safely", () => {
+    expect(formatMinutesAsClock(0)).toBe("00:00");
+    expect(formatMinutesAsClock(30)).toBe("00:30");
+    expect(formatMinutesAsClock(60)).toBe("01:00");
+    expect(formatMinutesAsClock(90)).toBe("01:30");
+    expect(formatMinutesAsClock(600)).toBe("10:00");
+    expect(formatMinutesAsClock(-10)).toBe("00:00");
   });
 
   it("formats short job labels with or without emoji and colon", () => {

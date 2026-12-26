@@ -627,6 +627,9 @@
 }
 
 .attendance-cat-val {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-monospace);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -635,6 +638,36 @@
 
 .attendance-cat-pct {
   color: var(--text-muted);
+}
+
+.attendance-daily .attendance-cat-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 0.9em;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.attendance-daily .attendance-cat-copy-btn:hover {
+  background-color: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+}
+
+.attendance-daily .attendance-cat-copy-btn.is-copied {
+  border-color: var(--color-green, #22c55e);
+  color: var(--color-green, #22c55e);
+  font-weight: 700;
 }
 
 /* 縦型時系列ログ */

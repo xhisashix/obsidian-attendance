@@ -55,8 +55,9 @@ export function padTime(timeStr: string): string {
 }
 
 export function formatMinutesAsClock(totalMins: number): string {
-  const h = Math.floor(totalMins / 60);
-  const m = totalMins % 60;
+  const safeMins = Math.max(0, Math.round(totalMins));
+  const h = Math.floor(safeMins / 60);
+  const m = safeMins % 60;
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 

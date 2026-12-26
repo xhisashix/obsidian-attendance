@@ -456,6 +456,33 @@ export function renderDailyAttendance(
         text: `(${inJobRatio}%)`,
         cls: "attendance-cat-pct",
       });
+
+      const copyValue = formatMinutesAsClock(item.mins);
+      const shortLabel = getShortJobLabel(item.jobCode);
+      const copyBtn = rightEl.createEl("button", {
+        text: "📋",
+        cls: "attendance-cat-copy-btn",
+        attr: {
+          type: "button",
+          title: `${copyValue} をコピー`,
+          "aria-label": `${shortLabel} ${item.category} の稼働時間 ${copyValue} をコピー`,
+        },
+      });
+      let resetTimer: number | null = null;
+      copyBtn.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(copyValue);
+        copyBtn.setText("✓");
+        copyBtn.addClass("is-copied");
+        if (resetTimer !== null) window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          resetTimer = null;
+          copyBtn.setText("📋");
+          copyBtn.removeClass("is-copied");
+        }, 1200);
+        new Notice(
+          `📋 稼働時間「${copyValue}」をコピーしました（${shortLabel} / ${item.category}）`,
+        );
+      });
     }
 
     toggleBtn.addEventListener("click", () => {
