@@ -2,7 +2,11 @@ import { ItemView, WorkspaceLeaf, moment as obsidianMoment } from "obsidian";
 const callMoment = obsidianMoment as unknown as () => import("moment").Moment;
 import { aggregateMonthly } from "../core/aggregator";
 import type AttendanceTrackerPlugin from "../main";
-import { renderMonthlyDashboard } from "../renderers/dashboardRenderer";
+import {
+  createDefaultDashboardUIState,
+  renderMonthlyDashboard,
+} from "../renderers/dashboardRenderer";
+import type { DashboardUIState } from "../renderers/dashboardRenderer";
 import { getMonthlyDailyNotes } from "../services/dailyNoteService";
 import { getJobMasterMap } from "../services/jobMasterService";
 
@@ -11,6 +15,7 @@ export const ATTENDANCE_DASHBOARD_VIEW_TYPE = "attendance-dashboard-view";
 export class AttendanceDashboardView extends ItemView {
   private readonly plugin: AttendanceTrackerPlugin;
   private currentMonth: string;
+  private uiState: DashboardUIState = createDefaultDashboardUIState();
 
   constructor(leaf: WorkspaceLeaf, plugin: AttendanceTrackerPlugin) {
     super(leaf);
@@ -79,8 +84,11 @@ export class AttendanceDashboardView extends ItemView {
       settings.dailyNoteFolder,
       {
         showToolbar: true,
+        dailyTargetMins: Math.round((settings.dailyTargetHours || 8) * 60),
+        uiState: this.uiState,
         onMonthChange: (newMonth) => {
           this.currentMonth = newMonth;
+          this.uiState = createDefaultDashboardUIState();
           void this.render();
         },
         onRefresh: () => {

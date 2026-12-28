@@ -1,3 +1,4 @@
+import { padTime } from "./dailyTimeline";
 import { parseDailyLogs } from "./parser";
 import type {
   AttendanceJsonItem,
@@ -71,8 +72,10 @@ export function aggregateMonthly(
         fileName: file.fileName,
         filePath: file.filePath,
         mins: parsed.totalMins,
+        startTime: padTime(parsed.rawLogs[0].time),
+        lastTime: padTime(parsed.lastLogTime),
+        jobTotals: parsed.jobTotals,
         catTotals: parsed.catTotals,
-        lastTime: parsed.lastLogTime,
       });
     }
   }

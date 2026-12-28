@@ -44,8 +44,10 @@ export interface DailySummaryItem {
   fileName: string;
   filePath: string;
   mins: number;
-  catTotals: Record<string, CategorySummary>;
+  startTime: string;
   lastTime: string;
+  jobTotals: Record<string, number>;
+  catTotals: Record<string, CategorySummary>;
 }
 
 export interface ErrorNoteItem {

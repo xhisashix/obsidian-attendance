@@ -893,3 +893,680 @@
   justify-content: flex-end;
   gap: 8px;
 }
+
+/* ================================
+ * Monthly Dashboard (Plan C)
+ * ================================ */
+.attendance-dashboard {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--text-normal);
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+
+.attendance-dashboard:not(.attendance-dashboard-view) {
+  padding: 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background-color: var(--background-secondary);
+}
+
+.attendance-dashboard-view {
+  padding: 18px 24px;
+  overflow-y: auto;
+}
+
+.attendance-dashboard-view > .attendance-dashboard-toolbar,
+.attendance-dashboard-view > .attendance-kpi-grid,
+.attendance-dashboard-view > .attendance-dash-subtab-bar,
+.attendance-dashboard-view > .attendance-dash-body,
+.attendance-dashboard-view > .attendance-dash-empty-card {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.attendance-dashboard .attendance-dashboard-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.attendance-dashboard .attendance-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  height: auto;
+  min-height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 0.85em;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.attendance-dashboard .attendance-btn:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.attendance-kpi-value.is-warning-text {
+  color: var(--text-warning, #e0a800);
+}
+
+.attendance-kpi-value.is-ok-text {
+  color: var(--color-green, #22c55e);
+}
+
+.attendance-dashboard .attendance-dash-link-btn {
+  align-self: flex-start;
+  padding: 0;
+  height: auto;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--link-color, var(--interactive-accent));
+  font-size: 0.82em;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.attendance-dashboard .attendance-dash-link-btn:hover {
+  background: transparent;
+  opacity: 0.85;
+}
+
+/* サブタブバー */
+.attendance-dash-subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.attendance-dash-subtabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+}
+
+.attendance-dashboard .attendance-dash-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  height: auto;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.84em;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.attendance-dashboard .attendance-dash-subtab-btn:hover {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover);
+}
+
+.attendance-dashboard .attendance-dash-subtab-btn.is-active {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent, #ffffff);
+  font-weight: 600;
+}
+
+.attendance-dash-bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.attendance-dash-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.attendance-dash-jobs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+@container (min-width: 920px) {
+  .attendance-dash-jobs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 空状態・正常カード */
+.attendance-dash-empty-card,
+.attendance-dash-ok-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 24px 16px;
+  border-radius: 8px;
+  border: 1px dashed var(--background-modifier-border);
+  background-color: var(--background-primary);
+}
+
+.attendance-dash-ok-title {
+  font-weight: 700;
+  color: var(--color-green, #22c55e);
+}
+
+/* コピーボタン（共通ピル型 HH:mm） */
+.attendance-dashboard .attendance-dash-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 8px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8em;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.attendance-dashboard .attendance-dash-copy-btn:hover {
+  background-color: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+}
+
+.attendance-dashboard .attendance-dash-copy-btn.is-prominent {
+  background-color: var(--background-primary);
+  font-weight: 600;
+}
+
+.attendance-dashboard .attendance-dash-copy-btn.is-copied {
+  border-color: var(--color-green, #22c55e);
+  color: var(--color-green, #22c55e);
+  font-weight: 700;
+}
+
+/* 案件別アコーディオンカード */
+.attendance-job-card {
+  container-type: inline-size;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background-color: var(--background-primary);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.attendance-job-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  transition: background-color 0.12s ease;
+}
+
+.attendance-job-card-head:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.attendance-dashboard .attendance-job-head-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 0;
+  height: auto;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  cursor: pointer;
+  text-align: left;
+}
+
+.attendance-dashboard .attendance-job-head-toggle:hover {
+  background: transparent;
+}
+
+.attendance-job-chevron {
+  width: 14px;
+  font-size: 0.85em;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.attendance-job-head-title {
+  font-size: 1em;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attendance-job-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84em;
+  flex-shrink: 0;
+}
+
+.attendance-job-meta-muted {
+  color: var(--text-muted);
+}
+
+.attendance-job-head-hours {
+  font-size: 1.08em;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.attendance-job-accent-track {
+  width: 100%;
+  height: 4px;
+  background-color: var(--background-secondary);
+}
+
+.attendance-job-accent-fill {
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+/* 案件別カテゴリ内訳（全幅・視認性強化） */
+.attendance-dash-cat-section {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+}
+
+.attendance-dash-cat-header {
+  display: none;
+}
+
+.attendance-dash-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attendance-dash-cat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  font-size: 0.86em;
+  transition: background-color 0.12s ease;
+}
+
+.attendance-dash-cat-row:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.attendance-dash-cat-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 100px;
+}
+
+.attendance-dash-cat-pill {
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.attendance-dash-cat-bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 140px;
+  min-width: 120px;
+}
+
+.attendance-dash-cat-bar-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  overflow: hidden;
+}
+
+.attendance-dash-cat-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.attendance-dash-cat-pct {
+  width: 46px;
+  text-align: right;
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--text-normal);
+  flex-shrink: 0;
+}
+
+.attendance-dash-cat-count {
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.attendance-dash-cat-time {
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-normal);
+}
+
+.attendance-dash-cat-hm {
+  font-size: 0.86em;
+  color: var(--text-muted);
+}
+
+.attendance-dash-cat-copy-cell {
+  display: flex;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+@container (min-width: 450px) {
+  .attendance-dash-cat-header {
+    display: grid;
+    grid-template-columns: minmax(84px, 1fr) minmax(90px, 1.5fr) 44px minmax(100px, 1.15fr) 74px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px 6px;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .attendance-dash-cat-header .is-right {
+    text-align: right;
+  }
+
+  .attendance-dash-cat-row {
+    display: grid;
+    grid-template-columns: minmax(84px, 1fr) minmax(90px, 1.5fr) 44px minmax(100px, 1.15fr) 74px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .attendance-dash-cat-count,
+  .attendance-dash-cat-time {
+    text-align: right;
+  }
+
+  .attendance-dash-cat-copy-cell {
+    margin-left: 0;
+  }
+}
+
+/* 日別ログサブタブ */
+.attendance-dash-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.attendance-dash-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.attendance-dashboard .attendance-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  font-size: 0.8em;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.attendance-dashboard .attendance-filter-pill:hover {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover);
+}
+
+.attendance-dashboard .attendance-filter-pill.is-active {
+  border-color: var(--interactive-accent);
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent, #ffffff);
+  font-weight: 600;
+}
+
+.attendance-dash-day-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+@container (min-width: 720px) {
+  .attendance-dash-day-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1120px) {
+  .attendance-dash-day-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.attendance-dash-day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  transition: background-color 0.12s ease;
+}
+
+.attendance-dash-day-card:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.attendance-dash-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.attendance-dash-day-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.attendance-dash-day-link {
+  font-family: var(--font-monospace);
+  font-weight: 700;
+  font-size: 0.94em;
+  text-decoration: none;
+}
+
+.attendance-dash-day-link:hover {
+  text-decoration: underline;
+}
+
+.attendance-dash-error-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--text-warning, #e0a800);
+  color: var(--text-warning, #e0a800);
+  font-size: 0.78em;
+  font-weight: 600;
+}
+
+.attendance-dash-day-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84em;
+}
+
+.attendance-dash-day-range {
+  color: var(--text-muted);
+}
+
+.attendance-dash-day-hours {
+  font-size: 1.02em;
+  color: var(--text-normal);
+}
+
+.attendance-dash-day-stack {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--background-secondary);
+  overflow: hidden;
+}
+
+.attendance-dash-day-stack-seg {
+  height: 100%;
+}
+
+.attendance-dash-day-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.attendance-dash-day-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  font-size: 0.8em;
+  color: var(--text-normal);
+}
+
+.attendance-dash-day-cat-hours {
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* 要確認サブタブ */
+.attendance-dash-error-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+@container (min-width: 800px) {
+  .attendance-dash-error-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.attendance-dash-error-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--text-warning, #e0a800);
+  background-color: var(--background-primary);
+}
+
+.attendance-dash-error-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.attendance-dash-error-title {
+  font-family: var(--font-monospace);
+  font-weight: 700;
+  color: var(--text-warning, #e0a800);
+}
+
+.attendance-dash-error-reason {
+  font-size: 0.86em;
+  color: var(--text-muted);
+  word-break: break-word;
+}

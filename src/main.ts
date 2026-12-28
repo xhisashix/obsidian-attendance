@@ -302,6 +302,7 @@ export default class AttendanceTrackerPlugin extends Plugin {
 
     renderMonthlyDashboard(el, this.app, result, jobMasterMap, folder, {
       showToolbar: false,
+      dailyTargetMins: Math.round((this.settings.dailyTargetHours || 8) * 60),
     });
   }
 }

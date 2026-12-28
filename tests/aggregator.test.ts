@@ -60,6 +60,17 @@ describe("aggregateMonthly", () => {
       "2026-12-01",
       "2026-12-02",
     ]);
+    expect(result.dailySummaries[0].startTime).toBe("09:00");
+    expect(result.dailySummaries[0].lastTime).toBe("15:00");
+    expect(result.dailySummaries[0].jobTotals).toEqual({
+      "PRJ-001": 240,
+      "PRJ-002": 60,
+    });
+    expect(result.dailySummaries[1].startTime).toBe("10:00");
+    expect(result.dailySummaries[1].lastTime).toBe("12:00");
+    expect(result.dailySummaries[1].jobTotals).toEqual({
+      "PRJ-001": 120,
+    });
     expect(result.errorNotes).toEqual([
       {
         fileName: "2026-12-02",
